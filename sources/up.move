@@ -93,14 +93,14 @@ module up::up {
         );
     }
 
-    public entry fun add_admin(sender: &signer, admin: address) acquires UP {
-        let up = acl_guarded_borrow_mut_up(sender);
+    public entry fun add_admin(signer: &signer, admin: address) acquires UP {
+        let up = acl_guarded_borrow_mut_up(signer);
 
         acl::add(&mut up.acl, admin);
     }
 
-    public entry fun remove_admin(sender: &signer, admin: address) acquires UP {
-        let up = acl_guarded_borrow_mut_up(sender);
+    public entry fun remove_admin(signer: &signer, admin: address) acquires UP {
+        let up = acl_guarded_borrow_mut_up(signer);
 
         acl::remove(&mut up.acl, admin);
     }
